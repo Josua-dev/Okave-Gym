@@ -15,7 +15,7 @@ export default function Home() {
       <CinematicHero
         title={'STRONGER\nEVERY DAY.'}
         subtitle="Your journey. Your strength. Your transformation. Discover a place where every workout brings you closer to your strongest self."
-        image="/images/home-hero-gym-floor.jpg"
+        image="/images/home-hero-okave-gym.jpg"
         imagePosition="center 44%"
       />
       <VisitInfoBar />
