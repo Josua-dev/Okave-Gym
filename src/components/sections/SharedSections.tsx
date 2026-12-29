@@ -262,7 +262,7 @@ export function LocationSection() {
               eyebrow="Find Us"
               title="Find your fitness home."
               accentWords={['home.']}
-              description="We are located in Oshakati East, Namibia. Tap below for directions, or reach out any time — we would love to show you around."
+              description="We are located in Oshakati East, in the Oshana Region of northern Namibia. Tap below for directions, or reach out any time — we would love to show you around."
             />
             <Reveal delay={0.2}>
               <ul className="mt-10 space-y-6">

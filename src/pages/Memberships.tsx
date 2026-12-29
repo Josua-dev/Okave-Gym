@@ -8,7 +8,7 @@ import Reveal from '@/components/ui/Reveal';
 import AnimatedHeadline from '@/components/ui/AnimatedHeadline';
 import FAQAccordion from '@/components/sections/FAQAccordion';
 import { MembershipEnquiryForm, EnquiryWhatsAppCTA } from '@/components/forms/EnquiryForms';
-import { useSEO } from '@/lib/seo';
+import { useSEO, useFaqSchema } from '@/lib/seo';
 import { membershipPlans, membershipFaqs, heroImage } from '@/config/business';
 
 const comparisonRows: { label: string; values: Record<string, string> }[] = [
@@ -23,6 +23,7 @@ export default function Memberships() {
     'Flexible gym memberships at OKAVE FITNESS GYM, Oshakati East, Namibia — monthly, three, six and twelve month options. Invest in yourself.',
     '/memberships'
   );
+  useFaqSchema(membershipFaqs);
 
   const [params, setParams] = useSearchParams();
   const selectedPlanId = params.get('plan') ?? membershipPlans[0].id;

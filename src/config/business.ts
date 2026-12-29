@@ -374,6 +374,34 @@ export interface FaqItem {
   answer: string;
 }
 
+export const homeFaqs: FaqItem[] = [
+  {
+    question: 'Is there a gym in Oshakati East, Namibia?',
+    answer:
+      'Yes — OKAVE Fitness Gym is in Oshakati East, in the Oshana Region of northern Namibia. The gym is easy to reach from Oshakati and nearby towns, and everyone is welcome.',
+  },
+  {
+    question: 'What makes OKAVE Fitness Gym a good choice in northern Namibia?',
+    answer:
+      'OKAVE brings strength training, cardio, free weights, machines, functional training and personal training together under one roof. It is open to every level — from your first workout to your best — with friendly members and new members joining every day.',
+  },
+  {
+    question: 'Is OKAVE suitable for beginners?',
+    answer:
+      'Absolutely. OKAVE is built for every level. Start with General Fitness and grow at your own pace, or ask about personal training for one-on-one guidance.',
+  },
+  {
+    question: 'Does OKAVE Fitness Gym offer personal training in Oshakati?',
+    answer:
+      'Yes — one-on-one personal training is available at OKAVE Fitness Gym, with coaching, personalised programmes and accountability to help you reach your goals.',
+  },
+  {
+    question: 'How do I join OKAVE Fitness Gym?',
+    answer:
+      'Choose the membership that suits you and send an enquiry through the website, or WhatsApp us directly. Our team will confirm pricing, answer your questions and get you started.',
+  },
+];
+
 export const membershipFaqs: FaqItem[] = [
   {
     question: 'How do I join OKAVE FITNESS GYM?',

@@ -78,6 +78,23 @@ export function useSEO(title: string, description: string, path = '/') {
   }, [title, description, path]);
 }
 
+export function useFaqSchema(items: { question: string; answer: string }[]) {
+  useEffect(() => {
+    setJsonLd('faq', {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+    return () => {
+      document.querySelector('script[data-seo-id="faq"]')?.remove();
+    };
+  }, [items]);
+}
+
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'ExerciseGym',
