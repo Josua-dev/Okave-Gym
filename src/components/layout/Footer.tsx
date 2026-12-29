@@ -35,6 +35,10 @@ export default function Footer() {
                     className="h-full w-full object-contain"
                   />
                 </span>
+                <span className="flex flex-col leading-none">
+                  <span className="font-display text-lg font-extrabold tracking-[0.14em] text-heading">OKAVE</span>
+                  <span className="font-display text-[10px] font-semibold tracking-[0.3em] text-accent">FITNESS GYM</span>
+                </span>
               </Link>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist-400">
                 A modern, welcoming fitness destination in {business.location}. Health, strength, confidence and
