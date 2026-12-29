@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Dumbbell } from 'lucide-react';
 
 export default function BrandedPreloader() {
   const [show, setShow] = useState(true);
@@ -25,9 +24,13 @@ export default function BrandedPreloader() {
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent"
+            className="mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ink p-2"
           >
-            <Dumbbell className="h-8 w-8 text-ink" />
+            <img
+              src="/images/okave-logo.png"
+              alt="OKAVE Fitness Gym logo"
+              className="h-full w-full object-contain"
+            />
           </motion.div>
           <div className="flex overflow-hidden">
             {letters.map((letter, i) => (

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  Dumbbell, MapPin, Phone, Mail, Clock,
+  MapPin, Phone, Mail, Clock,
   Instagram, Facebook, ArrowUpRight,
 } from 'lucide-react';
 import { business, whatsappLink, defaultWhatsappMessage, membershipPlans } from '@/config/business';
@@ -28,12 +28,12 @@ export default function Footer() {
           <Reveal>
             <div>
               <Link to="/" className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent">
-                  <Dumbbell className="h-6 w-6 text-ink" />
-                </span>
-                <span className="flex flex-col leading-none">
-                  <span className="font-display text-lg font-extrabold tracking-[0.14em] text-heading">OKAVE</span>
-                  <span className="font-display text-[10px] font-semibold tracking-[0.3em] text-accent">FITNESS GYM</span>
+                <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl bg-ink p-1.5">
+                  <img
+                    src="/images/okave-logo.png"
+                    alt="OKAVE Fitness Gym logo"
+                    className="h-full w-full object-contain"
+                  />
                 </span>
               </Link>
               <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist-400">

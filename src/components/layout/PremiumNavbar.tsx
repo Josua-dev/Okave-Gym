@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Dumbbell, Menu, X, ArrowUpRight, MapPin } from 'lucide-react';
+import { Menu, X, ArrowUpRight, MapPin } from 'lucide-react';
 import { business } from '@/config/business';
 import ThemeToggle from '@/components/layout/ThemeToggle';
 
@@ -50,18 +50,12 @@ export default function PremiumNavbar() {
       >
         <nav className="container-site flex h-20 items-center justify-between" aria-label="Main navigation">
           <Link to="/" className="group flex items-center gap-3" aria-label={`${business.name} — home`}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent transition-transform duration-300 group-hover:rotate-6">
-              <Dumbbell className="h-5 w-5 text-ink" />
-            </span>
-            <span className="flex flex-col leading-none">
-              <span
-                className={`font-display text-base font-extrabold tracking-[0.14em] transition-colors duration-500 ${
-                  scrolled ? 'text-heading' : 'text-white'
-                }`}
-              >
-                OKAVE
-              </span>
-              <span className="font-display text-[10px] font-semibold tracking-[0.3em] text-accent">FITNESS GYM</span>
+            <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-ink p-1.5 transition-transform duration-300 group-hover:rotate-6">
+              <img
+                src="/images/okave-logo.png"
+                alt="OKAVE Fitness Gym logo"
+                className="h-full w-full object-contain"
+              />
             </span>
           </Link>
 
@@ -129,10 +123,13 @@ export default function PremiumNavbar() {
           >
             <div className="container-site flex h-20 items-center justify-between">
               <span className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent">
-                  <Dumbbell className="h-5 w-5 text-ink" />
+                <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl bg-ink p-1.5">
+                  <img
+                    src="/images/okave-logo.png"
+                    alt="OKAVE Fitness Gym logo"
+                    className="h-full w-full object-contain"
+                  />
                 </span>
-                <span className="font-display text-base font-extrabold tracking-[0.14em] text-white">OKAVE</span>
             </span>
             <button
                 onClick={() => setOpen(false)}
