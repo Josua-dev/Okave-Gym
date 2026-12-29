@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        if (localStorage.getItem('okave-theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>OKAVE FITNESS GYM | Gym in Oshakati East, Namibia — Stronger Every Day</title>
+    <meta
+      name="description"
+      content="OKAVE FITNESS GYM is a modern, welcoming fitness destination in Oshakati East, Namibia. Strength training, cardio, free weights, functional training and personal training for every level. Your fitness journey starts here."
+    />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta property="og:title" content="OKAVE FITNESS GYM | Stronger Every Day" />
+    <meta
+      property="og:description"
+      content="A modern, welcoming fitness destination in Oshakati East, Namibia. Your fitness journey starts here."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ExerciseGym",
+        "name": "OKAVE FITNESS GYM",
+        "slogan": "STRONGER EVERY DAY.",
+        "description": "A modern, welcoming fitness destination in Oshakati East, Namibia. Strength training, cardio, free weights, machines, functional training and personal training for every level.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Oshakati",
+          "addressRegion": "Oshana Region",
+          "addressCountry": "NA"
+        },
+        "hasMap": "https://maps.app.goo.gl/WicVPj8VhfPB788fA"
+      }
+    </script>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

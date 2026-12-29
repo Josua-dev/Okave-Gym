@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent-text: #d8f34e;
+    --page: #0a0a0a;
+    --panel: #141414;
+    --card-rgb: 26 26 26;
+    --panel-2: #222222;
+    --heading: #ffffff;
+    --mist-50: #fafaf9;
+    --mist-200: #e7e7e4;
+    --mist-300: #d6d6d2;
+    --mist-400: #a3a39e;
+    --mist-500: #75756f;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.25);
+    --well: rgba(255, 255, 255, 0.05);
+    --well-strong: rgba(255, 255, 255, 0.1);
+    color-scheme: dark;
+  }
+
+  html.light {
+    --accent-text: #6f8f00;
+    --page: #f7f7f4;
+    --panel: #efefeb;
+    --card-rgb: 255 255 255;
+    --panel-2: #e4e4df;
+    --heading: #101010;
+    --mist-50: #1c1c19;
+    --mist-200: #3f3f3a;
+    --mist-300: #4a4a44;
+    --mist-400: #5c5c55;
+    --mist-500: #6e6e67;
+    --line: rgba(16, 16, 16, 0.1);
+    --line-strong: rgba(16, 16, 16, 0.28);
+    --well: rgba(16, 16, 16, 0.045);
+    --well-strong: rgba(16, 16, 16, 0.08);
+    color-scheme: light;
+  }
+
+  /* Surfaces that stay dark in both themes keep the bright lime accent */
+  html.light .dark-chrome {
+    --accent-text: #d8f34e;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-page font-body text-mist-50;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    @apply bg-accent text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d8f34e;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-bold;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply container mx-auto max-w-8xl;
+  }
+
+  .eyebrow {
+    @apply font-display text-xs md:text-sm font-semibold uppercase tracking-[0.28em];
+    color: var(--accent-text);
+  }
+
+  .accent-word {
+    color: var(--accent-text);
+  }
+
+  .wa-text {
+    color: #25d366;
+  }
+  html.light .wa-text {
+    color: #0e8a46;
+  }
+
+  .notice-warning {
+    @apply rounded-card border border-warning/30 bg-warning/10 p-4 text-sm text-warning/90;
+  }
+
+  html.light .notice-warning {
+    @apply border-[#8a6100]/40 bg-warning/15 text-[#7a5600];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-accent px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-ink transition-all duration-300 ease-smooth hover:bg-accent-soft hover:shadow-accentGlow hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-line-strong px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-heading transition-all duration-300 ease-smooth hover:border-accent hover:text-accent hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* Outline button for surfaces that stay dark in both themes (hero, photo overlays) */
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-white/30 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 ease-smooth hover:border-accent hover:text-accent hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* Inside dark-chrome sections the outline button keeps light text in light mode */
+  html.light .dark-chrome .btn-outline {
+    @apply border-white/30 text-white;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-ink px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 ease-smooth hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .field-label {
+    @apply mb-2 block font-display text-xs font-semibold uppercase tracking-[0.18em] text-mist-400;
+  }
+
+  .field-input {
+    @apply w-full rounded-card border border-line bg-well px-4 py-3 text-heading placeholder:text-mist-500 transition-colors duration-200 focus:border-accent focus:bg-well-strong focus:outline-none;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-error;
+  }
+
+  .placeholder-note {
+    @apply rounded-card border border-warning/40 bg-warning/10 px-3 py-2 text-xs font-medium text-warning;
+  }
+
+  html.light .placeholder-note {
+    @apply border-warning/50 bg-warning/15 text-[#8a6100];
+  }
+}
+
+@layer utilities {
+  /* Adaptive accent text — bright lime on dark, deep olive on light */
+  .text-accent {
+    color: var(--accent-text);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+    color: transparent;
+  }
+
+  /* 6% watermark that flips with the theme (white on dark, ink on light) */
+  .wordmark-ghost {
+    color: rgba(255, 255, 255, 0.06);
+  }
+  html.light .wordmark-ghost {
+    color: rgba(16, 16, 16, 0.06);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
