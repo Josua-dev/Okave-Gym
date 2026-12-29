@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <script>
       try {
-        if (localStorage.getItem('okave-theme') === 'light') {
+        if (localStorage.getItem('okave-theme') !== 'dark') {
           document.documentElement.classList.add('light');
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('light');
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,7 +18,7 @@
       name="description"
       content="OKAVE FITNESS GYM is a modern, welcoming fitness destination in Oshakati East, Namibia. Strength training, cardio, free weights, functional training and personal training for every level. Your fitness journey starts here."
     />
-    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="theme-color" content="#f7f7f4" />
     <meta property="og:title" content="OKAVE FITNESS GYM | Stronger Every Day" />
     <meta
       property="og:description"
