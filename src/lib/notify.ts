@@ -1,5 +1,5 @@
 // Best-effort email notification for enquiry forms.
-// POSTs to FormSubmit.co which forwards to the gym's inbox.
+// POSTs JSON to FormSubmit.co's AJAX endpoint which forwards to the gym's inbox.
 // No backend signup required; the first submission sends a one-click
 // confirmation email to JOSHUA7919859@GMAIL.COM that must be clicked once.
 export const ENQUIRY_EMAIL = 'JOSHUA7919859@GMAIL.COM';
@@ -24,23 +24,28 @@ export function enquiryWhatsAppUrl(payload: EnquiryPayload): string {
 }
 
 export async function notifyEnquiry(payload: EnquiryPayload): Promise<boolean> {
-  const fd = new FormData();
-  fd.append('_subject', `OKAVE Gym enquiry — ${payload.type.replace(/_/g, ' ')}`);
-  fd.append('_template', 'table');
-  fd.append('Type', payload.type);
-  fd.append('Full Name', payload.full_name);
-  fd.append('Phone', payload.phone);
-  if (payload.email) fd.append('Email', payload.email);
-  if (payload.membership) fd.append('Membership', payload.membership);
-  if (payload.preferred_contact) fd.append('Preferred contact', payload.preferred_contact);
-  if (payload.subject) fd.append('Subject', payload.subject);
-  if (payload.message) fd.append('Message', payload.message);
+  const body = {
+    _subject: `OKAVE Gym enquiry — ${payload.type.replace(/_/g, ' ')}`,
+    'Full Name': payload.full_name,
+    Phone: payload.phone,
+    Email: payload.email ?? '(not provided)',
+    'Preferred contact': payload.preferred_contact ?? 'phone',
+    ...(payload.membership && { Membership: payload.membership }),
+    ...(payload.subject && { Subject: payload.subject }),
+    ...(payload.message && { Message: payload.message }),
+  };
   try {
-    const res = await fetch(`https://formsubmit.co/${ENQUIRY_EMAIL}`, {
+    const res = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
       method: 'POST',
-      body: fd,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: 'https://project-five-theta-19.vercel.app',
+      },
+      body: JSON.stringify(body),
     });
-    return res.ok;
+    const json = (await res.json()) as { success?: string; message?: string };
+    return json.success === 'true';
   } catch {
     // best-effort; never break the user's flow
     return false;
