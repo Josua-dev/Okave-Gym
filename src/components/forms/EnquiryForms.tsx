@@ -3,9 +3,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Loader2, Send, MessageCircle } from 'lucide-react';
 import { submitEnquiry, type EnquiryPayload } from '@/lib/supabase';
 import { membershipPlans, whatsappLink } from '@/config/business';
+import { notifyEnquiry, enquiryWhatsAppUrl } from '@/lib/notify';
 
 const contactSchema = z.object({
   full_name: z.string().min(2, 'Please enter your full name'),
@@ -44,7 +45,17 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-function SuccessPanel({ title, text, onReset }: { title: string; text: string; onReset: () => void }) {
+function SuccessPanel({
+  title,
+  text,
+  onReset,
+  whatsappUrl,
+}: {
+  title: string;
+  text: string;
+  onReset: () => void;
+  whatsappUrl?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
@@ -55,9 +66,22 @@ function SuccessPanel({ title, text, onReset }: { title: string; text: string; o
       <CheckCircle2 className="h-12 w-12 text-success" />
       <h3 className="font-display text-xl font-bold text-heading">{title}</h3>
       <p className="max-w-sm text-sm text-mist-300">{text}</p>
-      <button onClick={onReset} className="btn-outline !py-2.5 !text-xs">
-        Send Another Enquiry
-      </button>
+      <div className="flex flex-col items-center gap-3 sm:flex-row">
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary !bg-[#25D366] !border-[#25D366] hover:!bg-[#1faa52] hover:!border-[#1faa52] !py-2.5 !text-xs"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Chat on WhatsApp
+          </a>
+        )}
+        <button onClick={onReset} className="btn-outline !py-2.5 !text-xs">
+          Send Another Enquiry
+        </button>
+      </div>
     </motion.div>
   );
 }
@@ -101,6 +125,7 @@ function FailPanel({ message, onDismiss }: { message: string; onDismiss: () => v
 
 export function ContactForm() {
   const [state, setState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [sentPayload, setSentPayload] = useState<EnquiryPayload | null>(null);
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -119,8 +144,12 @@ export function ContactForm() {
       subject: data.subject,
       message: data.message,
     };
-    const result = await submitEnquiry(payload);
-    if (result.ok) {
+    const [result, emailed] = await Promise.all([
+      submitEnquiry(payload),
+      notifyEnquiry(payload),
+    ]);
+    if (result.ok || emailed) {
+      setSentPayload(payload);
       setState('success');
       reset();
     } else {
@@ -134,7 +163,11 @@ export function ContactForm() {
       <SuccessPanel
         title="Message sent!"
         text="Thank you for reaching out. The OKAVE team will get back to you shortly."
-        onReset={() => setState('idle')}
+        whatsappUrl={sentPayload ? enquiryWhatsAppUrl(sentPayload) : undefined}
+        onReset={() => {
+          setSentPayload(null);
+          setState('idle');
+        }}
       />
     );
   }
@@ -188,6 +221,7 @@ export function ContactForm() {
 
 export function MembershipEnquiryForm({ preselectedPlan }: { preselectedPlan?: string }) {
   const [state, setState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [sentPayload, setSentPayload] = useState<EnquiryPayload | null>(null);
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -201,15 +235,20 @@ export function MembershipEnquiryForm({ preselectedPlan }: { preselectedPlan?: s
 
   const onSubmit = async (data: EnquiryData) => {
     setState('idle');
-    const result = await submitEnquiry({
+    const payload: EnquiryPayload = {
       type: 'membership',
       full_name: data.full_name,
       phone: data.phone,
       membership: data.membership,
       preferred_contact: data.preferred_contact,
       message: data.message || undefined,
-    });
-    if (result.ok) {
+    };
+    const [result, emailed] = await Promise.all([
+      submitEnquiry(payload),
+      notifyEnquiry(payload),
+    ]);
+    if (result.ok || emailed) {
+      setSentPayload(payload);
       setState('success');
       reset({ membership: data.membership, preferred_contact: 'phone', full_name: '', phone: '', message: '' });
     } else {
@@ -223,7 +262,11 @@ export function MembershipEnquiryForm({ preselectedPlan }: { preselectedPlan?: s
       <SuccessPanel
         title="Enquiry received!"
         text="Thank you for your interest in OKAVE FITNESS GYM. Our team will contact you using your preferred method."
-        onReset={() => setState('idle')}
+        whatsappUrl={sentPayload ? enquiryWhatsAppUrl(sentPayload) : undefined}
+        onReset={() => {
+          setSentPayload(null);
+          setState('idle');
+        }}
       />
     );
   }
@@ -297,6 +340,7 @@ export function MembershipEnquiryForm({ preselectedPlan }: { preselectedPlan?: s
 
 export function TrainerEnquiryForm({ trainerName }: { trainerName?: string }) {
   const [state, setState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [sentPayload, setSentPayload] = useState<EnquiryPayload | null>(null);
   const [serverError, setServerError] = useState('');
   const {
     register,
@@ -307,15 +351,20 @@ export function TrainerEnquiryForm({ trainerName }: { trainerName?: string }) {
 
   const onSubmit = async (data: TrainerData) => {
     setState('idle');
-    const result = await submitEnquiry({
+    const payload: EnquiryPayload = {
       type: 'personal_training',
       full_name: data.full_name,
       phone: data.phone,
       preferred_contact: data.preferred_contact,
       subject: trainerName ? `Personal training with ${trainerName}` : 'Personal training enquiry',
       message: data.message || undefined,
-    });
-    if (result.ok) {
+    };
+    const [result, emailed] = await Promise.all([
+      submitEnquiry(payload),
+      notifyEnquiry(payload),
+    ]);
+    if (result.ok || emailed) {
+      setSentPayload(payload);
       setState('success');
       reset();
     } else {
@@ -329,7 +378,11 @@ export function TrainerEnquiryForm({ trainerName }: { trainerName?: string }) {
       <SuccessPanel
         title="Request sent!"
         text="Thank you for your interest in personal training. The team will be in touch to arrange your sessions."
-        onReset={() => setState('idle')}
+        whatsappUrl={sentPayload ? enquiryWhatsAppUrl(sentPayload) : undefined}
+        onReset={() => {
+          setSentPayload(null);
+          setState('idle');
+        }}
       />
     );
   }
