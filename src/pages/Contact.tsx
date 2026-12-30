@@ -77,7 +77,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-heading">Phone</h3>
                       <p className="mt-1 text-sm text-mist-300">
-                        {business.contactNumber} <span className="text-xs text-mist-500">[to be confirmed]</span>
+                        {business.contactNumber}
                       </p>
                     </div>
                   </li>

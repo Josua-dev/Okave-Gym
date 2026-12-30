@@ -15,10 +15,9 @@ export const business = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=-17.7931667,15.7144722',
   mapsEmbedUrl: 'https://maps.google.com/maps?q=-17.7931667,15.7144722&z=16&output=embed',
   // [PLACEHOLDER] Replace with the verified contact number.
-  contactNumber: '+264 00 000 0000',
-  // [PLACEHOLDER] Replace with the gym's WhatsApp number in full
-  // international format, digits only (e.g. '264811234567').
-  whatsappNumber: '000000000000',
+  contactNumber: '+264 81 469 1428',
+  // WhatsApp number in full international format, digits only.
+  whatsappNumber: '264814691428',
   // [PLACEHOLDER] Replace with the verified email address.
   email: 'hello@okavefitness.example',
   openingHours: [
