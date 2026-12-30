@@ -27,8 +27,8 @@ export default function Facilities() {
         title="Your space. Your strength."
         accentWords={['strength.']}
         description="A training environment built to support every kind of workout — from heavy lifting to heart-pumping cardio."
-        image="/images/gym-floor-members.jpg"
-        imagePosition="center 26%"
+        image="/images/facilities-hero.jpg"
+        imagePosition="center 50%"
       />
 
       <section className="py-24 md:py-32" aria-labelledby="facility-detail">
