@@ -24,7 +24,7 @@ export default function BrandedPreloader() {
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-ink p-2"
+            className="mb-6 flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-ink p-2 md:h-32 md:w-32"
           >
             <img
               src="/images/okave-logo.png"
