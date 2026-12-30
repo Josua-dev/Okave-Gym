@@ -18,8 +18,7 @@ export const business = {
   contactNumber: '+264 81 469 1428',
   // WhatsApp number in full international format, digits only.
   whatsappNumber: '264814691428',
-  // [PLACEHOLDER] Replace with the verified email address.
-  email: 'hello@okavefitness.example',
+  email: 'JOSHUA7919859@GMAIL.COM',
   openingHours: [
     { days: 'Monday – Friday', hours: '[PLACEHOLDER] 05:00 – 21:00' },
     { days: 'Saturday', hours: '[PLACEHOLDER] 06:00 – 18:00' },

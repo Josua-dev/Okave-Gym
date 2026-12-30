@@ -145,9 +145,7 @@ export default function Footer() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                  <span>
-                    {business.email} <span className="text-xs text-mist-500">[to be confirmed]</span>
-                  </span>
+                  <span>{business.email}</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
